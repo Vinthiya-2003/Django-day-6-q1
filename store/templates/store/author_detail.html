@@ -1,0 +1,13 @@
+{% extends "store/base.html" %}
+{% block content %}
+<h1>{{ author.name }}</h1>
+<p>{{ author.bio }}</p>
+<h4 class="mt-4">Books</h4>
+<ul class="list-group">
+  {% for b in books %}
+    <li class="list-group-item"><a href="{% url 'book_detail' b.pk %}">{{ b.title }}</a></li>
+  {% empty %}
+    <li class="list-group-item">No books.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "store/base.html" %}
+{% block content %}
+<h1>{{ book.title }}</h1>
+<p>Author: <a href="{% url 'author_detail' book.author.pk %}">{{ book.author.name }}</a></p>
+<p>Price: ₹ {{ book.price }}</p>
+<p>Categories:
+  {% for c in book.categories.all %}
+    <a href="{% url 'category_detail' c.pk %}" class="badge bg-secondary text-decoration-none">{{ c.name }}</a>
+  {% empty %} — {% endfor %}
+</p>
+{% endblock %}

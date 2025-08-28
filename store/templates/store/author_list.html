@@ -1,0 +1,11 @@
+{% extends "store/base.html" %}
+{% block content %}
+<h1>Authors</h1>
+<ul class="list-group">
+  {% for a in authors %}
+    <li class="list-group-item">
+      <a href="{% url 'author_detail' a.pk %}">{{ a.name }}</a>
+    </li>
+  {% endfor %}
+</ul>
+{% endblock %}
